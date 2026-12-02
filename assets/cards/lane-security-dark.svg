@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 80" width="880" height="80" role="img" aria-label="Privacy &amp; Guarantees — Strict zero-network runtime enforced by CSP and DOMPurify.">
+  <rect width="880" height="80" rx="10" fill="#151518" />
+  <rect x="0.5" y="0.5" width="879" height="79" rx="9.5" fill="none" stroke="#26262c" />
+  <rect x="16" y="18" width="4" height="44" rx="2" fill="#d4a853" />
+
+  <text x="36" y="32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.6" fill="#d4a853">01  /  SECURITY</text>
+  <text x="36" y="58" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400" letter-spacing="-0.3" fill="#efe9de">Privacy &amp; Guarantees</text>
+
+  <text x="288" y="45" font-family="'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#aaa398">Strict zero-network runtime enforced by CSP and DOMPurify.</text>
+
+  <rect x="764" y="26" width="96" height="28" rx="14" fill="#221d13" stroke="#26262c" />
+  <text x="812" y="44" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" fill="#d4a853">0 KB SENT</text>
+</svg>

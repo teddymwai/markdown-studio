@@ -9,7 +9,26 @@ All notable architectural enhancements, security invariants, interactive dashboa
 
 ---
 
-## [v1.0.0 — 2026-12-02] Lagopus (Edulis Chromium Studio & MarkDownStudio Baseline)
+## [v1.0.1 — 2026-12-02] Lagopus (Root Card-Driven README & Dual-Polarity SVG Header System)
+
+| Field | Value |
+| :--- | :--- |
+| **Taxonomic Identifier** | `Lagopus_v1.0.1` |
+| **Stage / Branch** | `GA Patch` (`main`) |
+| **Primary Subsystems** | `README.md`, `assets/cards/*`, `tools/readme_cards/` |
+| **Validation Status** | `compileall -q`, `tools/readme_cards/build.py --check --selftest`, `templates/* --selftest`, `MarkDownStudio/build-standalone.py`, and TedRedCraft Tier 1/2 SAST & Loopback DAST passed cleanly. |
+
+### Architectural Updates
+- Added root [README.md](README.md) emulating the `teddymwai/teddymwai` dual-polarity `<picture>` card structure, marker-delimited sections (`<!-- BEGIN:... -->`), and structured overview tables.
+- Generated 10 deterministic Obsidian (`#0c0c0e` / `#151518` / `#d4a853`) and Warm Ivory (`#f8f6f1` / `#fdfbf7` / `#8c6218`) SVG header cards under `assets/cards/` anchored to the Edulis `V3.2B-1` signet (`MarkDownStudio/icons/edulis-mark.svg`).
+- Added zero-dependency Python generator and invariant verifier (`tools/readme_cards/build.py`) with 5-section `tools/readme_cards/README.md`, keeping `MarkDownStudio/` isolated for clean `chrome://extensions` Load Unpacked installation.
+
+---
+
+## Historical Releases (Paginated Archive)
+
+<details>
+<summary><strong>[v1.0.0 — 2026-12-02] Lagopus (Edulis Chromium Studio & MarkDownStudio Baseline)</strong></summary>
 
 | Field | Value |
 | :--- | :--- |
@@ -24,9 +43,7 @@ All notable architectural enhancements, security invariants, interactive dashboa
 - Implemented all six roadmap upgrades: TOC outline & scroll spy, `@media print` Save-as-PDF + rich copy, split scroll sync & resizable divider + document metrics, `IndexedDB` recent files & multi-file queue, offline vendored Mermaid `11.4.1`, and direct `file://` content script rendering.
 - Removed obsolete empty `/Users/ted/Development/In-Browser MD Viewer Extension` directory.
 
----
-
-## Historical Releases (Paginated Archive)
+</details>
 
 <details>
 <summary><strong>[v1.2.0 — 2026-11-22] Template Lineage: Lagopus Hyperborea (Full-SDLC, Interactive Dashboards & UltraRed Reporting)</strong></summary>
