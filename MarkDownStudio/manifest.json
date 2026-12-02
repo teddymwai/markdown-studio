@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "MarkDownStudio",
+  "short_name": "MarkDownStudio",
+  "version": "1.0.0",
+  "author": "Edulis Secure Systems Hub Limited",
+  "description": "Local-only Markdown viewer and split editor by Edulis SSH. Renders KaTeX math, highlighted code, Mermaid diagrams, and local file:// documents with zero network requests.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open MarkDownStudio",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "file://*/*.md",
+        "file://*/*.markdown",
+        "file://*/*.txt"
+      ],
+      "js": [
+        "vendor/markdown-it.min.js",
+        "vendor/markdown-it-task-lists.min.js",
+        "vendor/markdown-it-footnote.min.js",
+        "vendor/purify.min.js",
+        "vendor/highlightjs/highlight.min.js",
+        "vendor/katex/katex.min.js",
+        "vendor/katex/auto-render.min.js",
+        "vendor/mermaid/mermaid.min.js",
+        "renderer.js",
+        "file-viewer.js"
+      ],
+      "css": [
+        "tokens.css",
+        "vendor/katex/katex.min.css",
+        "viewer.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/katex/fonts/*"
+      ],
+      "matches": [
+        "file://*/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'none';"
+  }
+}

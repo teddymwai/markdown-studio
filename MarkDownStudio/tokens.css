@@ -1,0 +1,164 @@
+:root {
+  color-scheme: dark light;
+
+  /* Typography — Zero-network Edulis editorial stack */
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 4px grid rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --line-body: 1.65;
+  --line-tight: 1.25;
+
+  /* Apple HIG geometry */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 9999px;
+  --hit-min: 44px;
+
+  /* Raw polarity tokens: Dark Obsidian (default) & Warm Ivory Parchment (light) */
+  --bg-dark: #0c0c0e;
+  --bg-light: #f8f6f1;
+  --surface-dark: #151518;
+  --surface-light: #fdfbf7;
+  --elevated-dark: #1f1f23;
+  --elevated-light: #f3efe6;
+  --border-dark: rgba(212, 168, 83, 0.22);
+  --border-light: rgba(140, 98, 24, 0.22);
+  --border-subtle-dark: rgba(239, 233, 222, 0.10);
+  --border-subtle-light: rgba(31, 27, 22, 0.11);
+
+  --accent-dark: #d4a853;
+  --accent-light: #8c6218;
+  --accent-hover-dark: #e2bc6b;
+  --accent-hover-light: #6e4c10;
+  --accent-fg-dark: #0c0c0e;
+  --accent-fg-light: #fdfbf7;
+  --accent-soft-dark: rgba(212, 168, 83, 0.14);
+  --accent-soft-light: rgba(140, 98, 24, 0.12);
+
+  --text-dark: #efe9de;
+  --text-light: #1f1b16;
+  --muted-dark: #aaa398;
+  --muted-light: #5e554a;
+  --subtle-dark: #8a847a;
+  --subtle-light: #7b7266;
+
+  --code-bg-dark: #131317;
+  --code-bg-light: #f4f0e8;
+  --syntax-keyword-dark: #e08a7b;
+  --syntax-keyword-light: #9e3326;
+  --syntax-string-dark: #9cc49c;
+  --syntax-string-light: #2b6331;
+  --syntax-title-dark: #d4a853;
+  --syntax-title-light: #8c6218;
+  --syntax-comment-dark: #8a847a;
+  --syntax-comment-light: #7b7266;
+  --syntax-number-dark: #c9a7e0;
+  --syntax-number-light: #6b438a;
+
+  /* Default Obsidian resolution */
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --elevated: var(--elevated-dark);
+  --border: var(--border-dark);
+  --border-subtle: var(--border-subtle-dark);
+  --accent: var(--accent-dark);
+  --accent-hover: var(--accent-hover-dark);
+  --accent-fg: var(--accent-fg-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --text: var(--text-dark);
+  --muted: var(--muted-dark);
+  --subtle: var(--subtle-dark);
+  --code-bg: var(--code-bg-dark);
+  --quote: var(--muted-dark);
+  --syntax-keyword: var(--syntax-keyword-dark);
+  --syntax-string: var(--syntax-string-dark);
+  --syntax-title: var(--syntax-title-dark);
+  --syntax-comment: var(--syntax-comment-dark);
+  --syntax-number: var(--syntax-number-dark);
+  --trust-ok: #78b88a;
+  --trust-bg: rgba(120, 184, 138, 0.12);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --elevated: var(--elevated-light);
+    --border: var(--border-light);
+    --border-subtle: var(--border-subtle-light);
+    --accent: var(--accent-light);
+    --accent-hover: var(--accent-hover-light);
+    --accent-fg: var(--accent-fg-light);
+    --accent-soft: var(--accent-soft-light);
+    --text: var(--text-light);
+    --muted: var(--muted-light);
+    --subtle: var(--subtle-light);
+    --code-bg: var(--code-bg-light);
+    --quote: var(--muted-light);
+    --syntax-keyword: var(--syntax-keyword-light);
+    --syntax-string: var(--syntax-string-light);
+    --syntax-title: var(--syntax-title-light);
+    --syntax-comment: var(--syntax-comment-light);
+    --syntax-number: var(--syntax-number-light);
+    --trust-ok: #25683a;
+    --trust-bg: rgba(37, 104, 58, 0.10);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --elevated: light-dark(var(--elevated-light), var(--elevated-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-fg: light-dark(var(--accent-fg-light), var(--accent-fg-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+    --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+    --quote: light-dark(var(--muted-light), var(--muted-dark));
+    --syntax-keyword: light-dark(var(--syntax-keyword-light), var(--syntax-keyword-dark));
+    --syntax-string: light-dark(var(--syntax-string-light), var(--syntax-string-dark));
+    --syntax-title: light-dark(var(--syntax-title-light), var(--syntax-title-dark));
+    --syntax-comment: light-dark(var(--syntax-comment-light), var(--syntax-comment-dark));
+    --syntax-number: light-dark(var(--syntax-number-light), var(--syntax-number-dark));
+    --trust-ok: light-dark(#25683a, #78b88a);
+    --trust-bg: light-dark(rgba(37, 104, 58, 0.10), rgba(120, 184, 138, 0.12));
+    scrollbar-color: var(--subtle) var(--bg);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--subtle);
+    border-radius: var(--radius-pill);
+  }
+}

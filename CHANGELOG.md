@@ -1,0 +1,57 @@
+# Changelog & Architectural Release Lineage (`CHANGELOG.md`)
+
+All notable architectural enhancements, security invariants, interactive dashboard upgrades, and suite certifications for **Edulis Chromium Studio** are documented in this file.
+
+- **Release Nomenclature**: Strictly governed by the Ptarmigan (*Lagopus*) taxonomic specification ([`docs/releases/LAGOPUS_NOMENCLATURE_SPEC.md`](docs/releases/LAGOPUS_NOMENCLATURE_SPEC.md)).
+- **Release Index**: Canonical tags, branches, and commit SHAs are synchronized in [`docs/RELEASE_REGISTER.md`](docs/RELEASE_REGISTER.md).
+- **Promotion Workflow**: Staging-to-production validation gates are governed by [`docs/push2git.md`](docs/push2git.md).
+- **Pagination Convention**: The active/latest release and open engineering watchouts remain expanded at the top of this document; historical releases are paginated inside collapsible `<details>` blocks below.
+
+---
+
+## [v1.0.0 — 2026-12-02] Lagopus (Edulis Chromium Studio & MarkDownStudio Baseline)
+
+| Field | Value |
+| :--- | :--- |
+| **Taxonomic Identifier** | `Lagopus_v1.0.0` |
+| **Stage / Branch** | `Baseline Release` (`main`) |
+| **Primary Subsystems** | `MarkDownStudio/` MV3 Extension + Standalone Viewer, Edulis `V3.2B-1` Brand System, Antigravity Core Template Harness, TedRedCraft Security Integration |
+| **Validation Status** | `compileall -q`, `templates/* --selftest`, `build-standalone.py`, Chrome verification (`0` console errors, `0` outbound requests, Highlight.js `11.11.1`, Mermaid `11.4.1`, KaTeX `0.19.1`, TOC, Split, IndexedDB, Edulis Suite referrer & copyright footer), and TedRedCraft Tier 1/2 SAST passed cleanly. |
+
+### Architectural Updates
+- Integrated `/Users/ted/Development/antigravity-core-template` at workspace root (`Edulis Chromium Studio`), keeping `MarkDownStudio/` isolated for clean `chrome://extensions` Load Unpacked loading.
+- Rebranded `Render MD` to `MarkDownStudio` under **Edulis Secure Systems Hub Limited** (`V3.2B-1` SVG/PNG icons, Obsidian/Ivory dual-mode palette, Apple HIG capsules, and strict `connect-src 'none'` zero-network CSP).
+- Implemented all six roadmap upgrades: TOC outline & scroll spy, `@media print` Save-as-PDF + rich copy, split scroll sync & resizable divider + document metrics, `IndexedDB` recent files & multi-file queue, offline vendored Mermaid `11.4.1`, and direct `file://` content script rendering.
+- Removed obsolete empty `/Users/ted/Development/In-Browser MD Viewer Extension` directory.
+
+---
+
+## Historical Releases (Paginated Archive)
+
+<details>
+<summary><strong>[v1.2.0 — 2026-11-22] Template Lineage: Lagopus Hyperborea (Full-SDLC, Interactive Dashboards & UltraRed Reporting)</strong></summary>
+
+### Architectural Updates
+- Codified the **7-Capability Interactive Operator Dashboard Mandate** (`.agents/rules/08-interactive-dashboard-architecture.md` and `.agents/skills/interactive-dashboard-architect/SKILL.md`), eliminating passive status dashboards in favor of full control planes with run creation, DAG plan previews, live incremental event monitoring, multi-session `409 Conflict` one-click reset, state hydration across browser refreshes, in-app report rendering with on-demand markdown synthesis, Studio Curve (`img001.jpg`) composite canvas, `TooltipManager`, and `file://` offline preview mode.
+- Upgraded `templates/server_boilerplate.py` and authored `templates/dashboard_boilerplate.html` as a complete reference control plane with `ensure_dashboard_running()` in-tandem daemon startup, `.resolve().is_relative_to()` path confinement (`SEC-01`), CSRF & loopback Origin checks (`SEC-02`), 1MB body ceiling (`SEC-04`), and DOM escaping (`SEC-JS-INNER-HTML`).
+- Added `templates/ultrared_reporting.py` implementing the zero-dependency **UltraRed Run Reporting Engine** (`<projectTitle>_<YYYYMMDD_HHMMSS>/mainReport.md`, `findings.json`, `summary.json`) with Executive Scorecard, *What Was Run*, *What Was Safe* (evidence-backed eliminations), *What Needs Immediate Attention* (3 Hard Gates + 3-Tuple deduplication), *Other Items*, and *ARTEX 7-Check Pre-Submission Self-Verification*.
+- Codified the **Full-SDLC & 3-Tier Git Promotion Lifecycle** (`.agents/rules/09-full-sdlc-git-and-release-lifecycle.md`, `.agents/skills/sdlc-git-release-lifecycle/SKILL.md`, and `docs/push2git.md`) covering `ADOPT`/`REJECT`/`HOLD` planning triage, Anti-Seam-Rot contracts, the 7-Check "Forgotten Bits" pre-commit gate, `Why`/`Trade-off`/`Touches` commit protocol, `beta/unstable-nightly` $\rightarrow$ `staging` $\rightarrow$ `--ff-only` `main` promotion, Commit-and-Purge legacy archiving, and `GH013` protected tag deletion.
+
+</details>
+
+<details>
+<summary><strong>[v1.1.0 — 2026-11-21] Template Lineage: Lagopus Helvetica (TedRedCraft Security Harness & Port/Session Control Plane)</strong></summary>
+
+### Architectural Updates
+- Integrated TedRedCraft (`https://github.com/teddymwai/TedRedCraft`) 3-tier polyglot SAST/DAST, 4 disciplined rules, VulnHunter 3 Hard Gates, Sudus 5-Lens Adversary Review, and loopback scope lock (`assert_local_loopback_scope`).
+- Established dedicated port allocation register (`8770`, `8780`, `8790`), `SO_REUSEADDR` socket reuse, `EADDRINUSE` auto-recovery, thread-safe session state machines, and `PROD-MUTATE` production mutation safety interlock.
+
+</details>
+
+<details>
+<summary><strong>[v1.0.0 — 2026-11-18] Template Lineage: Lagopus (Initial Autonomous Engineering Template)</strong></summary>
+
+### Architectural Updates
+- Initial codification of the Closed-Loop Verification Protocol ("No Eye-Tour"), Stage 0 DOM probing, Living Invariant Matrix, UI Unslop & Apple HIG component standards, Dynamic Tooling & Output Hierarchy, Interactive Scrollytelling Walkthrough engine, and Ptarmigan (*Lagopus*) taxonomic release governance.
+
+</details>

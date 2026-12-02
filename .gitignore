@@ -1,0 +1,23 @@
+# Antigravity Autonomous Harness Telemetry
+output/
+reports/
+*.session_cache.json
+*.har
+.redcraft/blackboard.db*
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# Local Antigravity Harness (active locally on disk; excluded from public Git)
+AGENTS.md
+GEMINI.md
+HARNESS.md
+KICKOFF_PROMPT.md
+.agents/
+templates/
+tools/git_hooks/
+.redcraft.toml
+
+# Generated single-file deliverable (built by CI for GitHub Pages & Releases)
+MarkDownStudio/viewer-standalone.html
