@@ -44,4 +44,4 @@ $$\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$$
 
 Here is a footnote reference.[^edulis]
 
-[^edulis]: Edulis (*Mahiinga* / *Canna edulis*) is indigenous to Kandara in Murang'a, Kenya.
+[^edulis]: Edulis Secure Systems Hub Limited — high-assurance systems verification and security engineering.

@@ -76,7 +76,7 @@
     '',
     'Here is a footnote reference.[^edulis]',
     '',
-    '[^edulis]: Edulis (*Mahiinga* / *Canna edulis*) is indigenous to Kandara in Murang\'a, Kenya.'
+    '[^edulis]: Edulis Secure Systems Hub Limited — high-assurance systems verification and security engineering.'
   ].join('\n');
 
   const DB_NAME = 'MarkDownStudioDB';

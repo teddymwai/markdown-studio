@@ -10,7 +10,7 @@
 ## Highlights
 
 - **Edulis Chromium Studio Umbrella Harness**: Integrated `antigravity-core-template` governance, Ptarmigan (*Lagopus*) release lineage, and TedRedCraft pre-commit/pre-push security verification while keeping `MarkDownStudio/` isolated for clean `chrome://extensions` Load Unpacked installation.
-- **Edulis SSH Africa Identity (`V3.2B-1`)**: Applied the three-resolution *Mahiinga* signet (`edulis-favicon-16.svg`, `edulis-mark.svg`, and `16/32/48/128` px PNGs), Dark Obsidian (`#0c0c0e` / `#d4a853`) and Warm Ivory (`#f8f6f1` / `#8c6218`) dual-mode palette, and Apple HIG capsule ergonomics.
+- **Edulis SSH Africa Identity (`V3.2B-1`)**: Applied the three-resolution Edulis signet (`edulis-favicon-16.svg`, `edulis-mark.svg`, and `16/32/48/128` px PNGs), Dark Obsidian (`#0c0c0e` / `#d4a853`) and Warm Ivory (`#f8f6f1` / `#8c6218`) dual-mode palette, and Apple HIG capsule ergonomics.
 - **Strict Zero-Network Runtime (`0 KB Sent · Local-only`)**: Enforced `connect-src 'none'`, `script-src 'self'`, and `object-src 'self'` in `manifest.json`; removed external Google Fonts dependencies in favor of inline SVGs and local font stacks.
 - **Six Integrated Reader & Editor Capabilities**:
   1. **Contents Outline & Scroll Spy**: Deterministic heading slugs, clickable anchors, `IntersectionObserver` active highlight, and Back-to-Top button.
