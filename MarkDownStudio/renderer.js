@@ -260,13 +260,65 @@
     });
   }
 
+  function printPageless(previewPane) {
+    const existing = document.getElementById('mds-pageless-print');
+    if (existing) existing.remove();
+
+    const widthMm = 220;
+    const marginMm = 12;
+    const contentWidthPx = Math.round(((widthMm - marginMm * 2) / 25.4) * 96);
+
+    let heightPx = 0;
+    if (previewPane) {
+      const prevWidth = previewPane.style.width;
+      const prevMaxWidth = previewPane.style.maxWidth;
+      const prevHeight = previewPane.style.height;
+      const prevOverflow = previewPane.style.overflow;
+      previewPane.style.width = `${contentWidthPx}px`;
+      previewPane.style.maxWidth = `${contentWidthPx}px`;
+      previewPane.style.height = 'auto';
+      previewPane.style.overflow = 'visible';
+      heightPx = previewPane.scrollHeight;
+      previewPane.style.width = prevWidth;
+      previewPane.style.maxWidth = prevMaxWidth;
+      previewPane.style.height = prevHeight;
+      previewPane.style.overflow = prevOverflow;
+    } else {
+      heightPx = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    }
+
+    const rawHeightMm = Math.ceil((heightPx * 25.4) / 96) + marginMm * 2 + 24;
+    const heightMm = Math.min(5000, Math.max(297, rawHeightMm));
+
+    const style = document.createElement('style');
+    style.id = 'mds-pageless-print';
+    style.textContent = [
+      '@media print {',
+      `  @page { size: ${widthMm}mm ${heightMm}mm; margin: ${marginMm}mm; }`,
+      '  html, body { height: auto !important; overflow: visible !important; }',
+      '  .workspace.split-view .preview-pane, .preview-pane { height: auto !important; overflow: visible !important; }',
+      '  .prose img, .prose pre, .prose blockquote, .prose table, .mermaid-diagram { break-inside: auto !important; page-break-inside: auto !important; }',
+      '  .prose h1, .prose h2, .prose h3, .prose h4 { break-after: auto !important; page-break-after: auto !important; }',
+      '}'
+    ].join('\n');
+    document.head.appendChild(style);
+
+    const cleanup = () => {
+      const el = document.getElementById('mds-pageless-print');
+      if (el) el.remove();
+    };
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.print();
+  }
+
   window.MarkDownStudioRenderer = {
     renderMarkdown,
     renderMarkdownInto,
     computeDocumentStats,
     formatDocumentStats,
     renderTocList,
-    createSvgIcon
+    createSvgIcon,
+    printPageless
   };
   window.renderMarkdown = renderMarkdown;
 })();

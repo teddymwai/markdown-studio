@@ -9,7 +9,26 @@ All notable architectural enhancements, security invariants, interactive dashboa
 
 ---
 
-## [v1.0.1 — 2026-12-02] Lagopus (Root Card-Driven README & Dual-Polarity SVG Header System)
+## [v1.1.0 — 2026-12-03] Lagopus Helvetica (Pageless PDF Export & Back-to-Top Scroll-Sync Fix)
+
+| Field | Value |
+| :--- | :--- |
+| **Taxonomic Identifier** | `LagopusHelvetica_v1.1.0` |
+| **Stage / Branch** | `GA Minor` (`main`) |
+| **Primary Subsystems** | `MarkDownStudio/renderer.js`, `viewer.html`, `viewer.js`, `file-viewer.js`, `viewer.css`, `manifest.json` |
+| **Validation Status** | `compileall -q`, `node --check` (`renderer.js`, `viewer.js`, `file-viewer.js`), `build-standalone.py`, and TedRedCraft Tier 1/2 SAST & Loopback DAST passed with 0 findings. |
+
+### Architectural Updates
+- **Pageless PDF Export (`printPageless`)**: Added a **Pageless PDF** toolbar action in both the studio viewer (`viewer.html`/`viewer.js`) and direct `file://` viewer (`file-viewer.js`). Measures rendered document height at print width (`220mm`, `12mm` margins), dynamically injects `@page { size: 220mm <height>mm; margin: 12mm; }` prior to `window.print()`, and cleans up on `afterprint` so standard **Print / PDF** remains paginated.
+- **Back-to-Top Scroll-Sync & Quirks Mode Fix**: Resolved split-mode smooth-scroll cancellation by temporarily locking scroll sync (`lockScrollSync(700)`) while scrolling both `previewPane` and `input` to top, and added `document.documentElement` / `document.body` fallbacks for `file://` Quirks Mode pages.
+- **Print CSS Hardening**: Added `height: auto !important` on `.preview-pane` in `@media print` (fixing split-view print clipping) and `break-inside: avoid` on `.prose img` for paginated exports.
+
+---
+
+## Historical Releases (Paginated Archive)
+
+<details>
+<summary><strong>[v1.0.1 — 2026-12-02] Lagopus (Root Card-Driven README & Dual-Polarity SVG Header System)</strong></summary>
 
 | Field | Value |
 | :--- | :--- |
@@ -23,9 +42,7 @@ All notable architectural enhancements, security invariants, interactive dashboa
 - Generated 10 deterministic Obsidian (`#0c0c0e` / `#151518` / `#d4a853`) and Warm Ivory (`#f8f6f1` / `#fdfbf7` / `#8c6218`) SVG header cards under `assets/cards/` anchored to the Edulis `V3.2B-1` signet (`MarkDownStudio/icons/edulis-mark.svg`).
 - Added zero-dependency Python generator and invariant verifier (`tools/readme_cards/build.py`) with 5-section `tools/readme_cards/README.md`, keeping `MarkDownStudio/` isolated for clean `chrome://extensions` Load Unpacked installation.
 
----
-
-## Historical Releases (Paginated Archive)
+</details>
 
 <details>
 <summary><strong>[v1.0.0 — 2026-12-02] Lagopus (Edulis Chromium Studio & MarkDownStudio Baseline)</strong></summary>

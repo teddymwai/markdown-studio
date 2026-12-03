@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MarkDownStudio",
   "short_name": "MarkDownStudio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Edulis Secure Systems Hub Limited",
   "description": "Local-only Markdown viewer and split editor by Edulis SSH. Renders KaTeX math, highlighted code, Mermaid diagrams, and local file:// documents with zero network requests.",
   "icons": {

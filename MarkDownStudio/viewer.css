@@ -1032,13 +1032,14 @@ main {
   }
   .preview-pane {
     padding: 0 !important;
+    height: auto !important;
     overflow: visible !important;
   }
   .prose, .doc-meta-bar {
     max-width: none !important;
   }
   .prose a { color: #6e4c10 !important; text-decoration: underline; }
-  .prose pre, .prose blockquote, .prose table, .mermaid-diagram {
+  .prose img, .prose pre, .prose blockquote, .prose table, .mermaid-diagram {
     break-inside: avoid;
     page-break-inside: avoid;
   }

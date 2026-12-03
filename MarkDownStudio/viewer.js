@@ -3,7 +3,8 @@
     renderMarkdownInto,
     computeDocumentStats,
     formatDocumentStats,
-    renderTocList
+    renderTocList,
+    printPageless
   } = window.MarkDownStudioRenderer;
 
   const $ = (id) => document.getElementById(id);
@@ -27,6 +28,7 @@
   const sourceToggle = $('sourceToggle');
   const copyRenderedBtn = $('copyRendered');
   const printButton = $('printButton');
+  const pagelessPrintButton = $('pagelessPrintButton');
   const backToTop = $('backToTop');
 
   const bundledSample = [
@@ -275,6 +277,7 @@
     sourceToggle.hidden = !active;
     copyRenderedBtn.hidden = !active;
     printButton.hidden = !active;
+    pagelessPrintButton.hidden = !active;
     syncToggle.hidden = !active || mode !== 'split';
     splitResizer.hidden = !active || mode !== 'split';
     workspace.style.setProperty('--split-ratio', `${splitRatio}%`);
@@ -481,15 +484,26 @@
     });
   }
 
+  let syncLockTimer = null;
+
+  function lockScrollSync(durationMs = 0) {
+    syncLock = true;
+    clearTimeout(syncLockTimer);
+    if (durationMs > 0) {
+      syncLockTimer = setTimeout(() => { syncLock = false; }, durationMs);
+    } else {
+      requestAnimationFrame(() => { syncLock = false; });
+    }
+  }
+
   function setupScrollSync() {
     input.addEventListener('scroll', () => {
       if (!scrollSync || mode !== 'split' || syncLock) return;
       const maxIn = input.scrollHeight - input.clientHeight;
       const maxOut = previewPane.scrollHeight - previewPane.clientHeight;
       if (maxIn <= 0 || maxOut <= 0) return;
-      syncLock = true;
+      lockScrollSync();
       previewPane.scrollTop = (input.scrollTop / maxIn) * maxOut;
-      requestAnimationFrame(() => { syncLock = false; });
     });
     previewPane.addEventListener('scroll', () => {
       backToTop.hidden = previewPane.scrollTop < 300 && window.scrollY < 300;
@@ -497,9 +511,8 @@
       const maxOut = previewPane.scrollHeight - previewPane.clientHeight;
       const maxIn = input.scrollHeight - input.clientHeight;
       if (maxOut <= 0 || maxIn <= 0) return;
-      syncLock = true;
+      lockScrollSync();
       input.scrollTop = (previewPane.scrollTop / maxOut) * maxIn;
-      requestAnimationFrame(() => { syncLock = false; });
     });
   }
 
@@ -611,6 +624,7 @@
   });
 
   printButton.addEventListener('click', () => window.print());
+  pagelessPrintButton.addEventListener('click', () => printPageless(previewPane));
 
   input.addEventListener('input', () => {
     clearTimeout(renderTimer);
@@ -628,12 +642,25 @@
   });
 
   window.addEventListener('scroll', () => {
-    backToTop.hidden = window.scrollY < 320 && previewPane.scrollTop < 320;
+    const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    backToTop.hidden = y < 320 && previewPane.scrollTop < 320;
   }, { passive: true });
 
   backToTop.addEventListener('click', () => {
-    if (mode === 'split') previewPane.scrollTo({ top: 0, behavior: 'smooth' });
+    lockScrollSync(700);
+    if (previewPane.scrollTop > 0) {
+      previewPane.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (mode === 'split' && input.scrollTop > 0) {
+      input.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (document.documentElement.scrollTop > 0) {
+      document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (document.body.scrollTop > 0) {
+      document.body.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   });
 
   setupSplitResizer();

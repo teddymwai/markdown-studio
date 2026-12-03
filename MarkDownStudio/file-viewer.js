@@ -9,7 +9,8 @@
     computeDocumentStats,
     formatDocumentStats,
     renderTocList,
-    createSvgIcon
+    createSvgIcon,
+    printPageless
   } = window.MarkDownStudioRenderer || {};
 
   if (!renderMarkdownInto) return;
@@ -77,7 +78,9 @@
     copyBtn.type = 'button';
     const printBtn = buildElement('button', 'capsule-button', 'Print / PDF');
     printBtn.type = 'button';
-    tools.append(tocBtn, sourceBtn, copyBtn, printBtn);
+    const pagelessBtn = buildElement('button', 'capsule-button', 'Pageless PDF');
+    pagelessBtn.type = 'button';
+    tools.append(tocBtn, sourceBtn, copyBtn, printBtn, pagelessBtn);
     header.append(brandCluster, tools);
 
     const main = document.createElement('main');
@@ -164,10 +167,20 @@
     });
 
     printBtn.addEventListener('click', () => window.print());
+    pagelessBtn.addEventListener('click', () => printPageless(previewPane));
+    const getScrollY = () => window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
     window.addEventListener('scroll', () => {
-      backTop.hidden = window.scrollY < 320;
+      backTop.hidden = getScrollY() < 320;
     }, { passive: true });
-    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (document.documentElement.scrollTop > 0) {
+        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (document.body.scrollTop > 0) {
+        document.body.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
   }
 
   mountViewer();
