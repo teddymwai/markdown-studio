@@ -9,6 +9,22 @@ All notable architectural enhancements, security invariants, interactive dashboa
 
 ---
 
+## [v1.1.1-rc.1 — 2026-12-03] Lagopus Helvetica (Pageless PDF Layout Hardening)
+
+| Field | Value |
+| :--- | :--- |
+| **Taxonomic Identifier** | `LagopusHelvetica_v1.1.1-rc.1` |
+| **Stage / Branch** | `Release Candidate` (`staging`) |
+| **Primary Subsystems** | `MarkDownStudio/renderer.js`, `MarkDownStudio/viewer.css` |
+| **Validation Status** | Local syntax, standalone build, Python compilation, README-card checks, harness self-tests, and TedRedCraft Tier 1/2 audits passed with 0 findings. Repository unit-test discovery is unavailable because no `tests/` directory exists. |
+
+### Architectural Updates
+- **Pageless PDF Measurement Hardening**: Measure the preview at the target print width using a temporary measurement stylesheet that removes workspace sizing/overflow constraints and applies print-width wrapping to code, tables, images, and SVGs. Restore the preview's inline width constraints and remove the temporary stylesheet before opening print.
+- **Long-Content Print Layout**: Wrap long code and table content and constrain images/SVGs to the print width. Reduce the extra page-height allowance while retaining the existing 5000 mm single-page cap.
+- **Compatibility**: No manifest, permission, or network-policy changes. Standard Print / PDF remains paginated; its print stylesheet now wraps long code and table content to avoid horizontal clipping.
+
+---
+
 ## [v1.1.0 — 2026-12-03] Lagopus Helvetica (Pageless PDF Export & Back-to-Top Scroll-Sync Fix)
 
 | Field | Value |

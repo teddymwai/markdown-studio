@@ -749,6 +749,12 @@ main {
 }
 
 .prose { overflow-wrap: break-word; }
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
 .prose > :first-child { margin-top: 0; }
 
 .prose h1, .prose h2, .prose h3, .prose h4 {
@@ -1039,6 +1045,17 @@ main {
     max-width: none !important;
   }
   .prose a { color: #6e4c10 !important; text-decoration: underline; }
+  .prose pre, .prose pre code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  .prose table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    overflow-wrap: anywhere !important;
+  }
   .prose img, .prose pre, .prose blockquote, .prose table, .mermaid-diagram {
     break-inside: avoid;
     page-break-inside: avoid;

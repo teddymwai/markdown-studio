@@ -268,26 +268,34 @@
     const marginMm = 12;
     const contentWidthPx = Math.round(((widthMm - marginMm * 2) / 25.4) * 96);
 
+    const measureStyle = document.createElement('style');
+    measureStyle.id = 'mds-pageless-measure';
+    measureStyle.textContent = [
+      '.mds-pageless-measuring { padding: 0 !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }',
+      '.mds-pageless-measuring .prose, .mds-pageless-measuring .doc-meta-bar { max-width: none !important; }',
+      '.mds-pageless-measuring .prose pre, .mds-pageless-measuring .prose pre code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; }',
+      '.mds-pageless-measuring .prose table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; overflow-wrap: anywhere !important; }',
+      '.mds-pageless-measuring .prose img, .mds-pageless-measuring .prose svg, .mds-pageless-measuring .mermaid-diagram svg { max-width: 100% !important; height: auto !important; }'
+    ].join('\n');
+    document.head.appendChild(measureStyle);
+
     let heightPx = 0;
     if (previewPane) {
       const prevWidth = previewPane.style.width;
       const prevMaxWidth = previewPane.style.maxWidth;
-      const prevHeight = previewPane.style.height;
-      const prevOverflow = previewPane.style.overflow;
+      previewPane.classList.add('mds-pageless-measuring');
       previewPane.style.width = `${contentWidthPx}px`;
       previewPane.style.maxWidth = `${contentWidthPx}px`;
-      previewPane.style.height = 'auto';
-      previewPane.style.overflow = 'visible';
       heightPx = previewPane.scrollHeight;
+      previewPane.classList.remove('mds-pageless-measuring');
       previewPane.style.width = prevWidth;
       previewPane.style.maxWidth = prevMaxWidth;
-      previewPane.style.height = prevHeight;
-      previewPane.style.overflow = prevOverflow;
     } else {
       heightPx = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     }
+    measureStyle.remove();
 
-    const rawHeightMm = Math.ceil((heightPx * 25.4) / 96) + marginMm * 2 + 24;
+    const rawHeightMm = Math.ceil((heightPx * 25.4) / 96) + marginMm * 2 + 8;
     const heightMm = Math.min(5000, Math.max(297, rawHeightMm));
 
     const style = document.createElement('style');
@@ -295,8 +303,11 @@
     style.textContent = [
       '@media print {',
       `  @page { size: ${widthMm}mm ${heightMm}mm; margin: ${marginMm}mm; }`,
-      '  html, body { height: auto !important; overflow: visible !important; }',
-      '  .workspace.split-view .preview-pane, .preview-pane { height: auto !important; overflow: visible !important; }',
+      '  html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; }',
+      '  .workspace, .workspace.split-view .preview-pane, .preview-pane { height: auto !important; min-height: 0 !important; overflow: visible !important; }',
+      '  .prose pre, .prose pre code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; }',
+      '  .prose table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; overflow-wrap: anywhere !important; }',
+      '  .prose img, .prose svg, .mermaid-diagram svg { max-width: 100% !important; height: auto !important; }',
       '  .prose img, .prose pre, .prose blockquote, .prose table, .mermaid-diagram { break-inside: auto !important; page-break-inside: auto !important; }',
       '  .prose h1, .prose h2, .prose h3, .prose h4 { break-after: auto !important; page-break-after: auto !important; }',
       '}'
