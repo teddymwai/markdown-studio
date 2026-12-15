@@ -40,11 +40,6 @@
         <span>Edulis Suite</span>
       </button>
 
-      <button id="tocToggle" class="capsule-button" type="button" aria-expanded="false" aria-controls="tocDrawer" hidden>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.25A.75.75 0 0 1 2.75 2.5h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.25Zm0 4.5A.75.75 0 0 1 2.75 7h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 2 7.75Zm0 4.5a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75Z"/></svg>
-        <span>Contents</span>
-      </button>
-
       <div class="segmented" role="group" aria-label="View mode">
         <button id="previewMode" class="selected" type="button">Preview</button>
         <button id="splitMode" type="button">Split</button>
@@ -154,33 +149,71 @@
 
     <div id="docQueueBar" class="queue-bar" hidden></div>
 
-    <section id="workspace" class="workspace" hidden>
-      <aside id="tocDrawer" class="toc-pane" aria-label="Table of contents" hidden>
-        <div class="toc-header">
-          <span class="eyebrow">OUTLINE</span>
-        </div>
-        <nav id="tocList" class="toc-list"></nav>
-      </aside>
+    <aside id="toolBar" class="tool-bar centred" aria-label="Tool bar" hidden>
+      <a class="bar-home" id="toolBarHome" href="#" aria-label="MarkDownStudio home">
+        <svg viewBox="0 0 128 128" fill="none" aria-hidden="true" pointer-events="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M 99.4 11.2 C 101.0 10.8 102.0 12.0 101.1 13.5 C 96.6 19.2 95.4 26.2 96.6 36.0 C 98.2 49.1 92.5 74.5 76.8 89.8 C 66.8 99.5 53.5 115.0 36.5 115.0 C 22.5 115.0 16.0 101.5 16.0 83.0 C 16.0 69.5 24.5 63.0 36.5 63.0 C 46.5 63.0 49.5 71.0 49.5 80.5 C 49.5 85.2 46.2 88.5 42.0 88.5 C 37.8 88.5 35.5 84.5 35.5 79.5 C 35.5 75.8 33.4 73.8 30.5 73.8 C 27.0 73.8 25.0 79.5 25.5 87.5 C 26.0 97.5 32.5 104.2 40.5 104.2 C 50.5 104.2 57.5 99.5 58.2 89.5 C 59.6 69.5 64.8 46.5 76.5 28.5 C 83.0 18.5 92.2 13.0 99.4 11.2 Z M 87.8 27.0 C 82.8 38.2 77.8 49.6 74.4 59.8 C 78.8 56.2 83.5 52.6 88.0 49.8 C 83.8 54.0 78.5 59.0 73.1 64.0 C 72.1 68.5 71.3 73.0 70.87 77.09 L 73.23 79.48 L 71.86 84.49 L 66.83 85.82 L 63.17 82.12 L 64.54 77.11 L 67.78 76.25 C 70.6 60.2 78.0 42.4 87.8 27.0 Z"/>
+        </svg>
+        <span class="bar-label">MarkDownStudio</span>
+      </a>
+      <nav class="bar-nav" aria-label="Tool bar navigation">
+        <button type="button" class="bar-item" data-view="contents" aria-label="Contents outline">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.25A.75.75 0 0 1 2.75 2.5h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.25Zm0 4.5A.75.75 0 0 1 2.75 7h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 2 7.75Zm0 4.5a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75Z"/></svg>
+          <span class="bar-label">Contents</span>
+        </button>
+        <button type="button" class="bar-item" data-view="sections" aria-label="Section templates">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.25v4.25H2.5V2.5Zm6.75 0h4.25v4.25H9.25V2.5Zm-6.75 6.75h4.25v4.25H2.5V9.25Zm8.125.625a.75.75 0 0 1 .75.75v1.25h1.25a.75.75 0 0 1 0 1.5h-1.25v1.25a.75.75 0 0 1-1.5 0v-1.25h-1.25a.75.75 0 0 1 0-1.5h1.25v-1.25a.75.75 0 0 1 .75-.75Z"/></svg>
+          <span class="bar-label">Sections</span>
+        </button>
+      </nav>
+    </aside>
 
+    <section id="workspace" class="workspace" hidden>
       <div id="splitEditor" class="editor-pane" hidden>
         <div class="pane-toolbar">
           <span class="pane-label">Markdown</span>
-          <button id="clearButton" class="capsule-button compact" type="button">Clear</button>
+          <div class="pane-toolbar-actions">
+            <button id="downloadMdBtn" class="capsule-button compact" type="button">Download .md</button>
+            <button id="clearButton" class="capsule-button compact quiet-danger" type="button">Clear</button>
+          </div>
         </div>
-        <textarea id="markdownInput" spellcheck="false" aria-label="Markdown input" placeholder="Write or paste Markdown…"></textarea>
+        <textarea id="markdownInput" spellcheck="false" aria-label="Markdown input" placeholder="Write Markdown or pick a section from the tool bar…"></textarea>
       </div>
 
       <div id="splitResizer" class="split-resizer" role="separator" aria-orientation="vertical" aria-label="Resize editor and preview panes" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0" hidden></div>
 
       <article id="previewPane" class="preview-pane">
         <div id="docMetaBar" class="doc-meta-bar" hidden>
-          <span id="fileName" class="file-name"></span>
+          <div id="fileNameWrap"></div>
           <span id="docStats" class="doc-stats"></span>
         </div>
         <div id="rendered" class="prose"></div>
         <pre id="sourceView" class="source-view" hidden></pre>
       </article>
     </section>
+
+    <div id="railPanel" class="rail-panel" role="region" aria-label="Tool bar panel" aria-hidden="true">
+      <div class="panel-head">
+        <span class="panel-title" id="panelTitle">Contents</span>
+        <button type="button" class="panel-close" id="panelClose" aria-label="Close panel">&times;</button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+
+    <div id="sectionPopover" class="section-popover" role="tooltip" aria-hidden="true">
+      <div class="popover-header">
+        <span id="popoverTitle" class="popover-title"></span>
+        <span id="popoverCat" class="popover-cat"></span>
+      </div>
+      <p id="popoverGuidance" class="popover-guidance"></p>
+      <pre id="popoverSnippet" class="popover-snippet"></pre>
+      <div class="popover-footer">
+        <span id="popoverState">Click to insert</span>
+        <span>Esc to dismiss</span>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </main>
 
   <button id="backToTop" class="back-to-top capsule-button" type="button" aria-label="Back to top" hidden>
@@ -207,6 +240,7 @@
   <script src="vendor/katex/auto-render.min.js"></script>
   <script src="vendor/mermaid/mermaid.min.js"></script>
   <script src="renderer.js"></script>
+  <script src="sections.js"></script>
   <script src="viewer.js"></script>
 </body>
 </html>

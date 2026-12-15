@@ -63,6 +63,7 @@ def main() -> None:
         f"<script>\n{read(library)}\n</script>" for library in LIBRARIES
     )
     embedded += f"\n<script>\n{read('renderer.js')}\n</script>"
+    embedded += f"\n<script>\n{read('sections.js')}\n</script>"
     embedded += f"\n<script>\n{read('viewer.js')}\n</script>"
     page = page.replace("</body>", embedded + "\n</body>")
     (ROOT / "viewer-standalone.html").write_text(page, encoding="utf-8")

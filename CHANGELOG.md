@@ -9,7 +9,27 @@ All notable architectural enhancements, security invariants, interactive dashboa
 
 ---
 
-## [v1.1.1-rc.1 — 2026-12-03] Lagopus Helvetica (Pageless PDF Layout Hardening)
+## [v1.2.0 — 2026-12-15] Lagopus Hyperborea (Variant C Floating Hover Tool Bar & Offline Section Templates)
+
+| Field | Value |
+| :--- | :--- |
+| **Taxonomic Identifier** | `LagopusHyperborea_v1.2.0` |
+| **Stage / Branch** | `GA Minor` (`main`) |
+| **Primary Subsystems** | `MarkDownStudio/sections.js`, `viewer.html`, `viewer.css`, `viewer.js`, `build-standalone.py`, `manifest.json` |
+| **Validation Status** | `compileall -q`, `node --check` (`sections.js`, `viewer.js`, `renderer.js`, `file-viewer.js`), `build-standalone.py`, `tools/readme_cards/build.py --check --selftest`, and TedRedCraft Tier 1/2 SAST & Loopback DAST passed cleanly. |
+
+### Architectural Updates
+- **Variant C Floating Hover Tool Bar**: Replaced the topbar `Contents` toggle and static left TOC drawer with a content-sized, vertically centred floating bar (`76px` resting, `212px` on hover/focus/open) containing Home (`V3.2B-1` signet) and `Contents` / `Sections` flyout triggers—zero pin/collapse gimmick buttons.
+- **Offline Section Templates (`sections.js`)**: Bundled **43** zero-network Markdown templates across `README` (26), `Technical Docs` (10), and `AI / LLM Specs` (7) with live search, category filter pills, `+ Custom` quick insert, detected-in-doc heading dots, and a right-anchored hover/focus preview popover showing 1-line usage guidance and raw Markdown.
+- **Cursor-Aware Insertion, `Download .md` & Inline Rename**: Clicking a template in Preview mode auto-switches to Split, inserts at the caret with clean spacing, and updates rendered preview and outline dots. Added `Download .md` to the editor toolbar and click-to-rename filename editing in `#docMetaBar`.
+- **Inherited `v1.1.1-rc.1` Hardening**: Includes pageless PDF measurement and long-content print wrapping (`renderer.js`, `viewer.css`).
+
+---
+
+## Historical Releases (Paginated Archive)
+
+<details>
+<summary><strong>[v1.1.1-rc.1 — 2026-12-03] Lagopus Helvetica (Pageless PDF Layout Hardening)</strong></summary>
 
 | Field | Value |
 | :--- | :--- |
@@ -23,9 +43,10 @@ All notable architectural enhancements, security invariants, interactive dashboa
 - **Long-Content Print Layout**: Wrap long code and table content and constrain images/SVGs to the print width. Reduce the extra page-height allowance while retaining the existing 5000 mm single-page cap.
 - **Compatibility**: No manifest, permission, or network-policy changes. Standard Print / PDF remains paginated; its print stylesheet now wraps long code and table content to avoid horizontal clipping.
 
----
+</details>
 
-## [v1.1.0 — 2026-12-03] Lagopus Helvetica (Pageless PDF Export & Back-to-Top Scroll-Sync Fix)
+<details>
+<summary><strong>[v1.1.0 — 2026-12-03] Lagopus Helvetica (Pageless PDF Export & Back-to-Top Scroll-Sync Fix)</strong></summary>
 
 | Field | Value |
 | :--- | :--- |
@@ -39,9 +60,7 @@ All notable architectural enhancements, security invariants, interactive dashboa
 - **Back-to-Top Scroll-Sync & Quirks Mode Fix**: Resolved split-mode smooth-scroll cancellation by temporarily locking scroll sync (`lockScrollSync(700)`) while scrolling both `previewPane` and `input` to top, and added `document.documentElement` / `document.body` fallbacks for `file://` Quirks Mode pages.
 - **Print CSS Hardening**: Added `height: auto !important` on `.preview-pane` in `@media print` (fixing split-view print clipping) and `break-inside: avoid` on `.prose img` for paginated exports.
 
----
-
-## Historical Releases (Paginated Archive)
+</details>
 
 <details>
 <summary><strong>[v1.0.1 — 2026-12-02] Lagopus (Root Card-Driven README & Dual-Polarity SVG Header System)</strong></summary>
