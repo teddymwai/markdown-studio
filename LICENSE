@@ -1,0 +1,24 @@
+SPDX-License-Identifier: LicenseRef-Edulis-Source-Available-1.0
+
+Edulis Source-Available License (ESAL-1.0)
+Software: Markdown Studio (TedCraft, a product of Edulis Secure Systems Hub Limited)
+Copyright (c) 2026 Edulis Secure Systems Hub Limited. All Rights Reserved.
+
+This software is source-available under dual licensing by Edulis Secure Systems Hub Limited
+(operating under Edulis SSH, ESSH Africa, ESSH Kenya, ESSH Limited, TedCraft,
+tedcraft.dev, and associated domains). It is NOT OSI-approved open source.
+
+PERMITTED AT $0: Inspect, audit, copy, run, and privately modify for personal,
+academic, research, security-review, non-commercial use, or 30-day internal
+non-production evaluation, and submit community pull requests (which grant
+Edulis Secure Systems Hub Limited a perpetual, royalty-free inbound contribution license).
+
+COMMERCIAL LICENSE REQUIRED (EPCL-1.0): Production commercial use, commercial
+client deliverables, offering as a third-party hosted/SaaS/managed service,
+competing products, or ML/AI model training, fine-tuning, distillation, or
+RAG code-corpus ingestion require a paid commercial license from
+Edulis Secure Systems Hub Limited.
+
+Provided "AS IS" without warranty. See LICENSE_AGREEMENT.md for full terms.
+Governing Law: the Republic of Kenya (the courts of Nairobi, Republic of Kenya).
+Commercial licensing inquiries: ted@tedcraft.dev (https://tedcraft.dev)
