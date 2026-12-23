@@ -11,7 +11,7 @@ Render local `.md`, `.markdown`, and `.txt` files in Chromium with KaTeX math, h
 2. Turn on **Developer mode**.
 3. Choose **Load unpacked** and select this `MarkDownStudio` folder.
 4. Click the **MarkDownStudio** toolbar icon to open the workbench tab.
-5. *(Optional for direct `file://` URLs)* On the extension's **Details** card in `chrome://extensions`, toggle **Allow access to file URLs** to render local `.md`, `.markdown`, and `.txt` files directly when opened from the address bar or Finder.
+5. *(Optional for direct `file://` URLs)* On the extension's **Details** card in `chrome://extensions`, toggle **Allow access to file URLs** to render local `.md` and `.markdown` files directly when opened from the address bar or Finder (`.txt` files remain supported via drag-and-drop and the file picker).
 
 ---
 

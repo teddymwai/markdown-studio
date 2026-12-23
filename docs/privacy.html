@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Privacy Policy — MarkDownStudio | Edulis Secure Systems Hub Limited</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23d4a853%22%20d%3D%22M%20103%208%20C%2098%2018%2097.5%2028%20100.5%2042%20C%20103.5%2064%2092.5%2086%2071.5%2098%20C%2065.5%2090%2061.5%2082%2059.5%2074%20C%2062.5%2052%2071.8%2030%2086%2016%20C%2092%2010%2098%208%20103%208%20Z%22%2F%3E%3Cpolygon%20fill%3D%22%23d4a853%22%20points%3D%2244%2C88.5%2058.2%2C96.7%2058.2%2C113.3%2044%2C121.5%2029.8%2C113.3%2029.8%2C96.7%22%2F%3E%3C%2Fsvg%3E">
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg-dark: #0c0c0e;
+      --bg-light: #f8f6f1;
+      --surface-dark: #151518;
+      --surface-light: #fdfbf7;
+      --elevated-dark: #1f1f23;
+      --elevated-light: #f3efe6;
+      --border-dark: rgba(212, 168, 83, 0.24);
+      --border-light: rgba(140, 98, 24, 0.24);
+      --border-subtle-dark: rgba(239, 233, 222, 0.10);
+      --border-subtle-light: rgba(31, 27, 22, 0.11);
+      --accent-dark: #d4a853;
+      --accent-light: #8c6218;
+      --accent-soft-dark: rgba(212, 168, 83, 0.14);
+      --accent-soft-light: rgba(140, 98, 24, 0.12);
+      --text-dark: #efe9de;
+      --text-light: #1f1b16;
+      --muted-dark: #aaa398;
+      --muted-light: #5e554a;
+      --subtle-dark: #8a847a;
+      --subtle-light: #7b7266;
+      --trust-dark: #78b88a;
+      --trust-light: #25683a;
+
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --elevated: var(--elevated-dark);
+      --border: var(--border-dark);
+      --border-subtle: var(--border-subtle-dark);
+      --accent: var(--accent-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --subtle: var(--subtle-dark);
+      --trust: var(--trust-dark);
+
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: var(--bg-light);
+        --surface: var(--surface-light);
+        --elevated: var(--elevated-light);
+        --border: var(--border-light);
+        --border-subtle: var(--border-subtle-light);
+        --accent: var(--accent-light);
+        --accent-soft: var(--accent-soft-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --subtle: var(--subtle-light);
+        --trust: var(--trust-light);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --elevated: light-dark(var(--elevated-light), var(--elevated-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+        --trust: light-dark(var(--trust-light), var(--trust-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1rem/1.68 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--surface);
+      padding: 16px 24px;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      min-height: 44px;
+    }
+
+    .brand svg {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 90ms ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--border);
+      background: var(--elevated);
+    }
+
+    .pill-link:active {
+      transform: scale(0.97);
+    }
+
+    .pill-link:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    main {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 8px 0 12px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      border: 1px solid color-mix(in srgb, var(--trust) 35%, transparent);
+      color: var(--trust);
+      background: color-mix(in srgb, var(--trust) 12%, transparent);
+    }
+
+    .summary-card {
+      padding: 20px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 32px;
+    }
+
+    .summary-card p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    p, li {
+      color: var(--muted);
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 0 0 16px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 20px 24px;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--subtle);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 140ms ease, color 140ms ease, transform 90ms ease;
+    }
+
+    .footer-links a:hover {
+      border-color: var(--border);
+      color: var(--accent);
+    }
+
+    .footer-links a:active {
+      transform: scale(0.97);
+    }
+
+    .footer-links svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .footer-stamp {
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 128 128" fill="none" aria-hidden="true" pointer-events="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M 99.4 11.2 C 101.0 10.8 102.0 12.0 101.1 13.5 C 96.6 19.2 95.4 26.2 96.6 36.0 C 98.2 49.1 92.5 74.5 76.8 89.8 C 66.8 99.5 53.5 115.0 36.5 115.0 C 22.5 115.0 16.0 101.5 16.0 83.0 C 16.0 69.5 24.5 63.0 36.5 63.0 C 46.5 63.0 49.5 71.0 49.5 80.5 C 49.5 85.2 46.2 88.5 42.0 88.5 C 37.8 88.5 35.5 84.5 35.5 79.5 C 35.5 75.8 33.4 73.8 30.5 73.8 C 27.0 73.8 25.0 79.5 25.5 87.5 C 26.0 97.5 32.5 104.2 40.5 104.2 C 50.5 104.2 57.5 99.5 58.2 89.5 C 59.6 69.5 64.8 46.5 76.5 28.5 C 83.0 18.5 92.2 13.0 99.4 11.2 Z M 87.8 27.0 C 82.8 38.2 77.8 49.6 74.4 59.8 C 78.8 56.2 83.5 52.6 88.0 49.8 C 83.8 54.0 78.5 59.0 73.1 64.0 C 72.1 68.5 71.3 73.0 70.87 77.09 L 73.23 79.48 L 71.86 84.49 L 66.83 85.82 L 63.17 82.12 L 64.54 77.11 L 67.78 76.25 C 70.6 60.2 78.0 42.4 87.8 27.0 Z"/>
+        </svg>
+        <span class="brand-name">MarkDownStudio</span>
+      </a>
+      <a class="pill-link" href="./">Open Web Workbench</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">PRIVACY POLICY · CHROME EXTENSION &amp; WEB WORKBENCH</div>
+    <h1>Privacy Policy for MarkDownStudio</h1>
+    <div class="meta-row">
+      <span class="trust-badge">0 KB Sent · 100% Local Processing</span>
+      <span>Effective / Last Updated: 2026-12-23</span>
+      <span>Publisher: Edulis Secure Systems Hub Limited</span>
+    </div>
+
+    <div class="summary-card">
+      <p><strong>Short version:</strong> MarkDownStudio does not collect, sell, share, or transmit any personal data, browsing history, telemetry, or document contents. Every file you open, edit, or export stays strictly inside your browser on your device.</p>
+    </div>
+
+    <h2>1. Data We Collect</h2>
+    <p><strong>None.</strong> MarkDownStudio collects zero personal information, zero analytics, zero crash telemetry, and zero document contents. The Chrome extension operates with zero network requests and enforces a strict Content Security Policy (<code>connect-src 'none'</code>) that prevents outbound connections from extension pages.</p>
+
+    <h2>2. Local On-Device Storage</h2>
+    <p>To support recent document switching and remember your workspace layout across sessions, MarkDownStudio stores the following information strictly inside your browser's local storage on your device:</p>
+    <ul>
+      <li><strong>Recent documents:</strong> Up to 15 recently opened filenames, timestamps, and Markdown contents stored locally in your browser so you can reopen them offline.</li>
+      <li><strong>Workspace preferences:</strong> Your chosen view mode (Preview or Split), scroll-sync state, and split-pane divider ratio.</li>
+    </ul>
+    <p>This data never leaves your browser, is not synced to external servers, and is never accessible to Edulis Secure Systems Hub Limited or any third party.</p>
+
+    <h2>3. Optional Local File URL Access</h2>
+    <p>MarkDownStudio requests no host permissions on web sites (<code>http://</code> or <code>https://</code>) and no broad browser permissions. If you voluntarily enable <strong>Allow access to file URLs</strong> on the extension's Details card in <code>chrome://extensions</code>, the extension renders local <code>.md</code> and <code>.markdown</code> files opened directly in your browser. All parsing and rendering occur locally on your device.</p>
+
+    <h2>4. Third-Party Services &amp; External Links</h2>
+    <p>MarkDownStudio bundles all required rendering assets and fonts inside the extension package and uses <strong>zero third-party services, SDKs, or external CDNs</strong>. Optional reference links to documentation, source code, and related Edulis / TedCraft websites open in a new tab only when you explicitly click them.</p>
+
+    <h2>5. Data Retention &amp; User Controls</h2>
+    <ul>
+      <li><strong>Clear recent files anytime:</strong> Open the <strong>Recent</strong> drawer inside MarkDownStudio and select <strong>Clear history</strong> to immediately erase all locally stored recent documents.</li>
+      <li><strong>Complete removal:</strong> Uninstalling the MarkDownStudio extension from Chrome removes all extension-scoped local storage automatically.</li>
+    </ul>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>If MarkDownStudio's data handling practices ever change, this privacy policy will be updated at this URL with a revised "Last Updated" date prior to releasing the corresponding update.</p>
+
+    <h2>7. Contact</h2>
+    <p>For privacy questions or security inquiries, contact <strong>Edulis Secure Systems Hub Limited</strong> at <a href="mailto:ted@tedcraft.dev">ted@tedcraft.dev</a> or open an issue on <a href="https://github.com/teddymwai/markdown-studio/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Copyright &copy; 2026 Ted Mwai &middot; TedCraft, a publication of Edulis Secure Systems Hub Limited</span>
+      <div class="footer-links">
+        <a href="https://github.com/teddymwai" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/teddymwai/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://gitlab.com/teddymwai" target="_blank" rel="noopener noreferrer" aria-label="GitLab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/></svg>
+          <span>GitLab</span>
+        </a>
+        <span class="footer-stamp">DOSSIER-PRIV // ESSH</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

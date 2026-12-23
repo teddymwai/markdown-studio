@@ -9,7 +9,27 @@ All notable architectural enhancements, security invariants, interactive dashboa
 
 ---
 
-## [v1.2.0 — 2026-12-15] Lagopus Hyperborea (Variant C Floating Hover Tool Bar & Offline Section Templates)
+## [v1.2.1 — 2026-12-23] Lagopus Hyperborea (Chrome Web Store Unlisted Pilot & Modern Web Guidance Hardening)
+
+| Field | Value |
+| :--- | :--- |
+| **Taxonomic Identifier** | `LagopusHyperborea_v1.2.1` |
+| **Stage / Branch** | `GA Patch` (`main`) |
+| **Primary Subsystems** | `MarkDownStudio/manifest.json`, `background.js`, `tokens.css`, `viewer.html`, `viewer.js`, `file-viewer.js`, `viewer.css`, `docs/privacy.html`, `CHROMEWEBSTORE.md`, `tools/cws_package/package.py`, `assets/cws/` |
+| **Validation Status** | `compileall -q`, `node --check`, `tools/cws_package/package.py --selftest`, `tools/readme_cards/build.py --check --selftest`, live Chrome DevTools zero-issue verification, and TedRedCraft Tier 1/2 SAST & Loopback DAST passed cleanly. |
+
+### Architectural Updates
+- **Chrome Web Store MV3 Compliance**: Shortened `manifest.json` `"description"` to 130 characters (within the 132-character CWS ceiling), restricted opt-in `file://` content script matching strictly to `.md` and `.markdown` (keeping `.txt` in the manual file picker), and hardened `background.js` with `async`/`await` error handling.
+- **Modern Web Guidance Accessibility & Theme Parity**: Added `inert` synchronization on the closed floating flyout panel, `aria-pressed` state sync on the Preview/Split toggle, dynamic SPA `<title>` updates, live `prefers-color-scheme` Mermaid re-rendering without page reload, `accent-color: var(--accent)`, explicit `:focus-visible` rings, `prefers-reduced-motion` support, and `id`/`name` attributes on dynamically generated inputs.
+- **Hosted Privacy Policy & Store Assets**: Added `docs/privacy.html` wired into `.github/workflows/deploy-pages.yml` (`https://teddymwai.github.io/markdown-studio/privacy.html`), authored `CHROMEWEBSTORE.md` as the single source of truth for store metadata and permissions review, and captured four `1280×800` screenshots plus a `440×280` Small Promo Tile under `assets/cws/`.
+- **Deterministic CWS Packager (`tools/cws_package/`)**: Built an offline Manifest V3 preflight validator and clean ZIP packager emitting `verdict.json`, `run-report.md`, and stripped release archives under `output/<deployment>/cws_package/<timestamp>/`.
+
+---
+
+## Historical Releases (Paginated Archive)
+
+<details>
+<summary><strong>[v1.2.0 — 2026-12-15] Lagopus Hyperborea (Variant C Floating Hover Tool Bar & Offline Section Templates)</strong></summary>
 
 | Field | Value |
 | :--- | :--- |
@@ -24,9 +44,7 @@ All notable architectural enhancements, security invariants, interactive dashboa
 - **Cursor-Aware Insertion, `Download .md` & Inline Rename**: Clicking a template in Preview mode auto-switches to Split, inserts at the caret with clean spacing, and updates rendered preview and outline dots. Added `Download .md` to the editor toolbar and click-to-rename filename editing in `#docMetaBar`.
 - **Inherited `v1.1.1-rc.1` Hardening**: Includes pageless PDF measurement and long-content print wrapping (`renderer.js`, `viewer.css`).
 
----
-
-## Historical Releases (Paginated Archive)
+</details>
 
 <details>
 <summary><strong>[v1.1.1-rc.1 — 2026-12-03] Lagopus Helvetica (Pageless PDF Layout Hardening)</strong></summary>

@@ -672,8 +672,9 @@ main {
   font: 0.9375rem/1.6 var(--font-mono);
 }
 
-.editor-pane textarea:focus {
-  outline: none;
+.editor-pane textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
 }
 
@@ -1037,8 +1038,9 @@ body.doc-active .workspace {
   color: var(--subtle);
 }
 
-.sections-search:focus {
-  outline: none;
+.sections-search:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
 }
 
@@ -1644,5 +1646,14 @@ body.doc-active .workspace {
   .prose h1, .prose h2, .prose h3, .prose h4 {
     break-after: avoid;
     page-break-after: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

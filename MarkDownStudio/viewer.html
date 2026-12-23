@@ -41,8 +41,8 @@
       </button>
 
       <div class="segmented" role="group" aria-label="View mode">
-        <button id="previewMode" class="selected" type="button">Preview</button>
-        <button id="splitMode" type="button">Split</button>
+        <button id="previewMode" class="selected" type="button" aria-pressed="true">Preview</button>
+        <button id="splitMode" type="button" aria-pressed="false">Split</button>
       </div>
 
       <button id="syncToggle" class="capsule-button" type="button" aria-pressed="true" hidden>Sync scroll</button>
@@ -130,7 +130,7 @@
       </div>
       <div class="welcome-tip">
         <span class="tip-label">Direct <code>file://</code> URLs:</span>
-        <span>Enable <strong>Allow access to file URLs</strong> for MarkDownStudio in <code>chrome://extensions</code> to open local <code>.md</code> paths straight from the address bar.</span>
+        <span>Enable <strong>Allow access to file URLs</strong> for MarkDownStudio in <code>chrome://extensions</code> to open local <code>.md</code> and <code>.markdown</code> paths straight from the address bar.</span>
       </div>
       <section class="welcome-suite" aria-label="More from TedCraft and Edulis SSH">
         <div class="eyebrow">MORE FROM TEDCRAFT &amp; EDULIS SSH</div>
@@ -156,7 +156,7 @@
         </svg>
         <span class="bar-label">MarkDownStudio</span>
       </a>
-      <nav class="bar-nav" aria-label="Tool bar navigation">
+      <nav class="bar-nav" aria-label="Tool bar">
         <button type="button" class="bar-item" data-view="contents" aria-label="Contents outline">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.25A.75.75 0 0 1 2.75 2.5h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.25Zm0 4.5A.75.75 0 0 1 2.75 7h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 2 7.75Zm0 4.5a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1-.75-.75Z"/></svg>
           <span class="bar-label">Contents</span>
@@ -192,7 +192,7 @@
       </article>
     </section>
 
-    <div id="railPanel" class="rail-panel" role="region" aria-label="Tool bar panel" aria-hidden="true">
+    <div id="railPanel" class="rail-panel" role="region" aria-label="Tool bar panel" aria-hidden="true" inert>
       <div class="panel-head">
         <span class="panel-title" id="panelTitle">Contents</span>
         <button type="button" class="panel-close" id="panelClose" aria-label="Close panel">&times;</button>

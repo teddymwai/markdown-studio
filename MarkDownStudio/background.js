@@ -1,3 +1,7 @@
-chrome.action.onClicked.addListener(() => {
-  chrome.tabs.create({ url: chrome.runtime.getURL('viewer.html') });
+chrome.action.onClicked.addListener(async () => {
+  try {
+    await chrome.tabs.create({ url: chrome.runtime.getURL('viewer.html') });
+  } catch (error) {
+    console.error('MarkDownStudio failed to open workbench tab:', error);
+  }
 });

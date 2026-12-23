@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark light;
+  accent-color: var(--accent);
 
   /* Typography — Zero-network Edulis editorial stack */
   --font-display: Georgia, "Times New Roman", serif;

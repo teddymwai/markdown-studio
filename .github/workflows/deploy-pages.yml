@@ -32,6 +32,7 @@ jobs:
           mkdir -p _site
           cp MarkDownStudio/viewer-standalone.html _site/index.html
           cp MarkDownStudio/viewer-standalone.html _site/viewer-standalone.html
+          cp docs/privacy.html _site/privacy.html
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

@@ -359,6 +359,7 @@
     const isOpen = activePanel !== null;
     railPanel.classList.toggle('is-open', isOpen);
     railPanel.setAttribute('aria-hidden', String(!isOpen));
+    railPanel.inert = !isOpen;
     positionPanel();
   }
 
@@ -563,6 +564,8 @@
 
       const searchInput = document.createElement('input');
       searchInput.type = 'search';
+      searchInput.id = 'sectionsSearch';
+      searchInput.name = 'sectionsSearch';
       searchInput.className = 'sections-search';
       searchInput.placeholder = 'Search sections...';
       searchInput.setAttribute('aria-label', 'Search sections');
@@ -668,6 +671,8 @@
     fileNameWrap.replaceChildren();
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
+    nameInput.id = 'fileNameInput';
+    nameInput.name = 'fileNameInput';
     nameInput.className = 'file-name-input';
     nameInput.value = currentFileName || 'Untitled.md';
     nameInput.setAttribute('aria-label', 'Document filename');
@@ -679,6 +684,7 @@
       const next = nameInput.value.trim();
       if (next) {
         currentFileName = /\.(md|markdown|txt)$/i.test(next) ? next : `${next}.md`;
+        document.title = `${currentFileName} — MarkDownStudio`;
       }
       renderFileNameButton();
     };
@@ -744,6 +750,7 @@
     currentText = text;
     currentFileName = filename;
     currentDocId = docId || `${filename || 'scratch'}-${Date.now()}`;
+    document.title = filename ? `${filename} — MarkDownStudio` : 'MarkDownStudio · by Edulis SSH';
     welcome.hidden = true;
     workspace.hidden = false;
     setDocActive(true);
@@ -767,6 +774,8 @@
     mode = next;
     $('previewMode').classList.toggle('selected', mode === 'preview');
     $('splitMode').classList.toggle('selected', mode === 'split');
+    $('previewMode').setAttribute('aria-pressed', String(mode === 'preview'));
+    $('splitMode').setAttribute('aria-pressed', String(mode === 'split'));
     workspace.classList.toggle('split-view', mode === 'split');
     $('splitEditor').hidden = mode !== 'split';
     if (mode === 'split') {
@@ -898,6 +907,7 @@
 
   function returnHome(event) {
     event.preventDefault();
+    document.title = 'MarkDownStudio · by Edulis SSH';
     welcome.hidden = false;
     workspace.hidden = true;
     docQueueBar.hidden = true;
@@ -1117,6 +1127,14 @@
     }
   });
 
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+      if (!workspace.hidden && currentText.trim()) {
+        refresh();
+      }
+    });
+  }
+
   setupSplitResizer();
   setupScrollSync();
 
@@ -1125,6 +1143,8 @@
     syncToggle.setAttribute('aria-pressed', String(scrollSync));
     $('previewMode').classList.toggle('selected', mode === 'preview');
     $('splitMode').classList.toggle('selected', mode === 'split');
+    $('previewMode').setAttribute('aria-pressed', String(mode === 'preview'));
+    $('splitMode').setAttribute('aria-pressed', String(mode === 'split'));
     workspace.classList.toggle('split-view', mode === 'split');
     $('splitEditor').hidden = mode !== 'split';
     await refreshRecentList();

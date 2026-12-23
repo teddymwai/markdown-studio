@@ -30,6 +30,9 @@
   }
 
   function ensureMeta() {
+    if (!document.documentElement.lang) {
+      document.documentElement.lang = 'en';
+    }
     if (!document.querySelector('meta[name="color-scheme"]')) {
       const meta = document.createElement('meta');
       meta.name = 'color-scheme';
@@ -131,12 +134,20 @@
     document.body.replaceChildren(header, main, backTop, footer);
 
     if (rawText.trim()) {
-      const { headings } = await renderMarkdownInto(rendered, rawText);
-      renderTocList(tocList, headings, (event, item) => {
-        event.preventDefault();
-        const target = document.getElementById(item.id);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      const renderDoc = async () => {
+        const { headings } = await renderMarkdownInto(rendered, rawText);
+        renderTocList(tocList, headings, (event, item) => {
+          event.preventDefault();
+          const target = document.getElementById(item.id);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      };
+      await renderDoc();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+          renderDoc();
+        });
+      }
     } else {
       rendered.append(buildElement('p', '', 'This file is empty.'));
     }
